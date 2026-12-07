@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc-rewrite",
+    "types": [],
+    "resolveJsonModule": true
+  },
+  "files": [
+    "src/site-rewrite/main.ts"
+  ],
+  "include": [
+    "src/**/*.d.ts"
+  ]
+}

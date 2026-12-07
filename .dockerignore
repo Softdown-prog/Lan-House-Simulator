@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/out
+.git
+.agents
+.codex
+**/.env
+**/.env.*
+authoring
+tests
+docs
+backend/tests
+**/*.log
+.angular-browser-tools
