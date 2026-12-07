@@ -141,7 +141,7 @@ export function readCurrentSources(){
   angularPreview:read("frontend-angular/src/index.html"),
   integratedQa:integratedQaEvidence(),
   previewQa:read("frontend-angular/scripts/verify_catalog_preview.mjs"),
-  angularWorkflow:fs.readFileSync(path.resolve(game,"../../.github/workflows/lhs-angular-ui-preview.yml"),"utf8")};
+  angularWorkflow:fs.readFileSync(path.resolve(game,".github/workflows/lhs-angular-ui-preview.yml"),"utf8")};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const report=auditMigration(readCurrentSources());

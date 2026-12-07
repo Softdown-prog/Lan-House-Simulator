@@ -6,7 +6,7 @@ import {readFileSync} from "node:fs";
  * The YAML remains the source of truth; this test never dispatches Actions.
  */
 test("integrated console gameplay runs after main merges and on PR changes",()=>{
- const src=readFileSync(new URL("../../../.github/workflows/lhs-ps2-gameplay.yml",import.meta.url),"utf8");
+ const src=readFileSync(new URL("../.github/workflows/lhs-ps2-gameplay.yml",import.meta.url),"utf8");
  assert.match(src,/\bon:\s*\n\s*workflow_dispatch:\s*\n\s*pull_request:/);
  assert.match(src,/\n\s*push:\s*\n\s*branches:\s*\[main\]/);
  assert.match(src,/\n\s*concurrency:\s*\n\s*group:\s*lhs-ps2-gameplay-/);

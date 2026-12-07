@@ -29,9 +29,9 @@ const block=(id,reason)=>({id,reason});
  * remain explicit blockers until separately validated.
  */
 export function auditCleanAngularCutover({repoRoot,siteRoot}){
- const lhs=resolve(repoRoot,'games/lan_house_simulator');
+ const lhs=repoRoot;
  const angular=resolve(lhs,'frontend-angular/src/site-rewrite');
- const workflow=file(resolve(repoRoot,'.github/workflows/lhs-pages-sync.yml'));
+ const workflow=file(resolve(repoRoot,'.github/workflows/lhs-ci.yml'));
  const legacyBuilder=file(resolve(lhs,'website/build.mjs'));
  const angularBuilder=file(resolve(lhs,'scripts/build_clean_angular_site.mjs'));
  const app=file(resolve(angular,'site-app.html'));
@@ -157,7 +157,7 @@ export function auditCleanAngularCutover({repoRoot,siteRoot}){
 
 const invoked=process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url);
 if(invoked){
- const repoRoot=resolve(import.meta.dirname,'../../..');
+ const repoRoot=resolve(import.meta.dirname,'..');
  const siteRoot=resolve(process.env.LHS_SITE_ROOT??resolve(import.meta.dirname,'../out/site'));
  const report=auditCleanAngularCutover({repoRoot,siteRoot});
  const path=resolve(import.meta.dirname,'../out/site-clean-angular-browser/cutover-readiness.json');

@@ -56,7 +56,7 @@ test('station switch synchronizes after native reconciliation without a DOM obse
 
 test('Integrated Chromium QA checks real PC health, mobile selection and persisted power state',()=>{
  const qa=src('frontend-angular/scripts/verify_integrated_game.mjs');
- const workflow=readFileSync(new URL('../../../.github/workflows/lhs-angular-ui-preview.yml',import.meta.url),'utf8');
+ const workflow=readFileSync(new URL('../.github/workflows/lhs-angular-ui-preview.yml',import.meta.url),'utf8');
  for(const marker of [
   "pc-maintenance-'+width",
   '#angular-computer-workspace .angular-pc-health',

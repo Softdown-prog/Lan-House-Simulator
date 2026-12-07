@@ -36,7 +36,7 @@ Antes de mudar para `mode: "public"`, preencher identidade do responsável, emai
 
 Ao configurar domínio público, o build adiciona canonical, URL de compartilhamento e sitemap, sem inventar domínio. `_headers` contém CSP com hashes dos dados estruturados, restrições de câmera/microfone/geolocalização, cache com revalidação e políticas de referência. Confirme o suporte desses cabeçalhos no host escolhido. O arquivo `404.html` é compatível com hosts estáticos que reconhecem essa convenção.
 
-Para Cloudflare Pages ou outra hospedagem estática: diretório de trabalho `games/lan_house_simulator`, instalar dependências de desenvolvimento, comando `npm run build:site`, saída `out/site`. Não configurar fallback de SPA: as páginas possuem `index.html` próprio. No site já registrado em Sites, manter o ID e atualizar a mesma publicação; a cópia hospedada inclui o build estático, separado do repositório de desenvolvimento do jogo.
+Para Cloudflare Pages ou outra hospedagem estática: raiz deste repositório, Node 24, instalar os dois lockfiles e o Chromium do Playwright, comando `npm run build:site`, saída `out/site`. Para homologação use `out/preview` e o [roteiro de migração](../docs/STANDALONE_MIGRATION.md). Não configurar fallback de SPA: as páginas possuem `index.html` próprio. No site já registrado em Sites, manter o ID e atualizar a mesma publicação; a cópia hospedada inclui o build estático, separado do repositório de desenvolvimento do jogo.
 
 A visão aprovada em `docs/ONLINE_COOKIES_CLOUD_CONTRACT.md` mantém a campanha gratuita e planeja Cookies (biscoitos) para personalizações opcionais. O site distingue planejamento de funcionalidade: não cria conta, loja, cobrança ou integração em nuvem. Essa moeda futura não é cookie HTTP.
 

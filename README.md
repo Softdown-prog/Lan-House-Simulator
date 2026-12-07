@@ -28,11 +28,10 @@ build do jogo em Angular e Canvas. `npm run build` gera o jogo independente
 em `dist/` para `npm run serve` e para os testes. O compilador Angular é
 instalado pelo lockfile de `frontend-angular` quando necessário.
 
-A publicação Pages é disparada pelo workflow da `main` ou por execução manual
-autorizada. O espelho recebe o mesmo artefato validado, com hashes da fonte e dos
-arquivos.
-
-[Validação, aprovação e rollback](docs/ANGULAR_CANONICAL_DELIVERY.md).
+Os workflows próprios validam o jogo e geram os artefatos. Nenhum workflow
+publica na produção ou usa segredos de produção. Separe o artefato de homologação
+`out/preview` (sem contas, saves na nuvem ou pagamento) do artefato de produção
+`out/site`. Veja [migração, publicação e rollback](docs/STANDALONE_MIGRATION.md).
 
 O HUD roda em Angular. Economia, compras, saves, rotas de personagens e
 Canvas continuam no motor TypeScript.
@@ -61,8 +60,8 @@ A personalidade do jogo mistura gestão séria com acontecimentos cômicos: clie
 Requer Node.js 22.22.3+, 24.15.0+ ou 26, conforme o suporte do Angular 22.
 
 ```bash
-cd games/lan_house_simulator
-npm install
+npm ci
+npm ci --prefix frontend-angular
 npm run build
 npm run serve
 ```
@@ -90,7 +89,7 @@ Veja o [guia da identidade visual](docs/VISUAL_IDENTITY.md). `scripts/capture_id
 
 ## Fronteira com A7 Forge
 
-Este diretório pode ser movido integralmente para um repositório independente. O jogo **não importa código Python ou arquivos do A7 no navegador**. Receitas originais ficam em `authoring/`; workers do GitHub Actions podem executar o A7 para produzir PNGs de revisão em artifacts. Somente PNGs aprovados entram em `assets/`.
+O build, os testes, a API e o runtime deste repositório **não dependem do A7 Forge**. Receitas originais ficam em `authoring/`; o A7 pode ser usado como ferramenta externa opcional e somente os PNGs aprovados entram em `assets/`. Os runners próprios do GitHub não acessam a VPS.
 
 Documentação canônica:
 - [Visão completa da ideia e regras de jogo](docs/GAME_DESIGN.md)
@@ -115,15 +114,13 @@ A aparência procedural V1 dos personagens é desenhada por `src/render/actorArt
 
 O salão é desenhado na resolução nativa do dispositivo (retina, zoom do visor e tela cheia nítidos), com piso, paredes e janelas refinados, luz que acompanha a hora do dia da simulação e brilho dos monitores. Câmera, posições, economia e saves não mudam. Veja [docs/GRAPHICS_REFACTOR.md](docs/GRAPHICS_REFACTOR.md).
 
-## Publicação no CH-site (sob demanda)
+## Publicação independente
 
-A fluidez usa apresentação intermediária de posições/poses, atualização de listas visíveis e cache do fundo estático, mantendo a simulação em quatro minutos por segundo. Método de medição, resultados e reprodução: [docs/RUNTIME_PERFORMANCE.md](docs/RUNTIME_PERFORMANCE.md).
-
-O jogo continua sendo desenvolvido e testado em `Softdown-prog/A7-forge-2D-`, pasta `games/lan_house_simulator`. Commits aqui **não disparam deploy do site**.
-
-Quando uma versão estiver aprovada para publicação, atualize a integração no repositório `Softdown-prog/CH-site` (branch `main`). O build Astro desse repositório compila o jogo pelo script `scripts/sync-games.mjs` e coloca o HTML5 em `/play/lan-house-simulator/`. Se o Cloudflare Pages estiver vinculado à `main` do CH-site, o commit/merge do site aciona seu deploy automático.
-
-Sem hook, segredo ou workflow entre os dois repositórios. Publicação é decisão explícita, não consequência de cada alteração do jogo.
+A integração historicamente usou A7 Forge, um espelho de publicação e, em
+revisões antigas, CH-site. Esses repositórios não são pré-requisitos para
+build ou testes. Não altere as URLs públicas, a origem usada por saves locais
+nem serviços de contas para trocar o repositório de publicação. O processo de
+aceite consta no [roteiro de migração](docs/STANDALONE_MIGRATION.md).
 
 ## Portas e computadores nas alas ampliadas — V3
 
@@ -133,7 +130,7 @@ Sem hook, segredo ou workflow entre os dois repositórios. Publicação é decis
 - **Saves e manutenção:** `interiorDoors` e `annexPcs` são opcionais para saves antigos. O jogo preserva índices de hardware e desgaste quando o jogador instala posteriormente um PC tradicional.
 - **Próximas melhorias:** refinamento artístico de batentes, controle de quatro orientações para monitores e cadeiras e edição livre de estações. Nesta fase, as estações dos anexos utilizam a orientação gráfica original para preservar o sprite do personagem sentado.
 - **Capturas:** `lhs_door_and_annex_pc_desktop.png` / `_mobile.png` são PNGs reais gerados pelo renderer no Chromium.
-- O jogo ainda é desenvolvido apenas no A7 Forge 2D, sem integração automática no CH-site.
+
 
 ## Salão ampliado e divisórias procedurais — contrato de construção V2
 
@@ -144,7 +141,7 @@ Sem hook, segredo ou workflow entre os dois repositórios. Publicação é decis
 - **Limitações deliberadas desta etapa:** os novos anexos ainda não instalam computadores automaticamente; portas com animação, circulação dos clientes dentro dos novos quartos e posicionamento totalmente livre de mesas serão próximas etapas. **Não conectar salas à lógica de atendimento sem criar roteamento próprio**.
 - **Móveis:** mantidos nas quatro direções em slots seguros, inclusive novos encaixes no norte. A fachada/porta e o letreiro externo mantêm posição estável. Arte procedural como placeholder sujeita a validação por PNG.
 - **Segurança dos saves:** validar `roomExtensions`, `interiorWalls`, limites dos tiles e colocações antes de importar. Continuação automática no navegador usa a mesma estrutura.
-- **Publicação:** exclusivamente no A7 Forge 2D até autorização de integração com o repositório CH-site.
+
 
 ## Visão futura aprovada — LHS gratuito, Cookies e saves na nuvem
 

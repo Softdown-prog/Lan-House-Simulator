@@ -4,3 +4,8 @@ node_modules/
 !.env.example
 *.log
 backend/infra/*.generated.yaml
+dist/
+out/
+.angular/
+.angular-browser-tools/
+.sac-toolchain/
