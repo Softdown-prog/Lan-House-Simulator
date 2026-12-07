@@ -32,7 +32,8 @@
     "check:site:clean": "node scripts/check_clean_angular_site.mjs",
     "validate:site:clean": "node scripts/validate_clean_angular_migration.mjs",
     "build:site:legacy": "node website/build.mjs",
-    "check:site:legacy": "node website/check.mjs"
+    "check:site:legacy": "node website/check.mjs",
+    "package:preview": "node scripts/package_isolated_preview.mjs"
   },
   "devDependencies": {
     "@typescript/typescript6": "6.0.2",

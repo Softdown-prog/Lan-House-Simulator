@@ -62,10 +62,10 @@ test('preview has strict TS and isolated CI, with no deploy step',()=>{
  assert.equal(ts.compilerOptions.module,'NodeNext');
  assert.equal(ts.compilerOptions.experimentalDecorators,true);
  assert.ok(existsSync(new URL('../'+prefix+'test/http-contract.test.mjs',import.meta.url)));
- const workflow=read('../../.github/workflows/lhs-nest-middleware-preview.yml');
+ const workflow=read('.github/workflows/lhs-nest-preview.yml');
  assert.match(workflow,/npm ci --ignore-scripts/);
  assert.match(workflow,/npm run test/);
- assert.match(workflow,/node --test games\/lan_house_simulator\/tests\/nest-middleware-foundation\.test\.mjs/);
+ assert.match(workflow,/node --test tests\/nest-middleware-foundation\.test\.mjs/);
  assert.doesNotMatch(workflow,/^\s*run:\s*.*(?:cloudflare|deploy|docker push|publish)/im);
  assert.doesNotMatch(read('backend/package.json'),/@nestjs\/|nest-preview/);
 });
@@ -129,7 +129,7 @@ test('Firestore SDK can only connect to local emulator in explicitly isolated CI
  const main=read(prefix+'src/main.ts');
  const bootstrap=read(prefix+'src/bootstrap.ts');
  const pkg=JSON.parse(read(prefix+'package.json'));
- const ci=read('../../.github/workflows/lhs-nest-middleware-preview.yml');
+ const ci=read('.github/workflows/lhs-nest-preview.yml');
  assert.match(sdk,/assertLocalFirestoreEmulatorAllowed\(\)/);
  assert.ok(sdk.indexOf('assertLocalFirestoreEmulatorAllowed();')<
   sdk.indexOf("import('firebase-admin/app')"));
@@ -176,7 +176,7 @@ test('lockfile is committed and CI never re-resolves dependency versions',()=>{
   assert.ok(entry.resolved.startsWith('https://registry.npmjs.org/'),name);
   assert.match(entry.integrity??'',/^sha(?:256|384|512)-/,name);
  }
- const ci=read('../../.github/workflows/lhs-nest-middleware-preview.yml');
+ const ci=read('.github/workflows/lhs-nest-preview.yml');
  assert.match(ci,/npm ci --ignore-scripts --no-audit --no-fund/);
  assert.match(ci,/npm audit --audit-level=low/);
  assert.equal(lock.packages['node_modules/firebase-tools'],undefined);

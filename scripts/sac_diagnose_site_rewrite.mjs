@@ -6,7 +6,7 @@ import {appendFile,mkdir,readFile,rm,writeFile} from 'node:fs/promises';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import path from 'node:path';
 const game=fileURLToPath(new URL('../',import.meta.url));
-const repo=path.resolve(game,'../..');
+const repo=game;
 const workspace=path.join(game,'frontend-angular');
 const sac=path.join(repo,'.sac-toolchain');
 const reportDir=path.join(game,'out/sac-angular-site-rewrite');
@@ -16,7 +16,7 @@ const validStatuses=new Set(['pass','fail','unverified','infra-error','not-appli
 const status=x=>validStatuses.has(x?.status)?x.status:'unverified';
 const code=x=>typeof x?.code==='string'&&/^[a-z][a-z0-9-]{0,63}$/.test(x.code)?x.code:'none';
 function sourceManifest(){
- const prefix='games/lan_house_simulator/frontend-angular/';
+ const prefix='frontend-angular/';
  const raw=execFileSync('git',['-C',repo,'ls-files','-z','--',prefix],
    {encoding:'utf8',timeout:10000,maxBuffer:5000000});
  const files=raw.split('\0').filter(Boolean).map(p=>p.startsWith(prefix)?p.slice(prefix.length):'')

@@ -220,7 +220,7 @@ test('Angular strict compiler flags and ESLint enforce the requested quality gat
   }
   const eslint=file(root+'eslint.config.mjs');
   const pkg=JSON.parse(file(root+'package.json'));
-  const workflow=readFileSync(new URL('../../../.github/workflows/lhs-angular-ui-preview.yml',import.meta.url),'utf8');
+  const workflow=readFileSync(new URL('../.github/workflows/lhs-angular-ui-preview.yml',import.meta.url),'utf8');
   for(const rule of ['@typescript-eslint/no-explicit-any','@typescript-eslint/no-unused-vars',
     '@typescript-eslint/explicit-function-return-type','no-console']){
     assert.ok(eslint.includes(rule),rule);
@@ -238,7 +238,7 @@ test('Angular strict compiler flags and ESLint enforce the requested quality gat
 test('Angular workspace lockfile is complete and CI installs with npm ci',()=>{
   const pkg=JSON.parse(file(root+'package.json'));
   const lock=JSON.parse(file(root+'package-lock.json'));
-  const workflow=readFileSync(new URL('../../../.github/workflows/lhs-angular-ui-preview.yml',import.meta.url),'utf8');
+  const workflow=readFileSync(new URL('../.github/workflows/lhs-angular-ui-preview.yml',import.meta.url),'utf8');
   assert.equal(lock.lockfileVersion,3);
   assert.equal(lock.name,pkg.name);
   assert.deepEqual(lock.packages[''].dependencies,pkg.dependencies);
@@ -249,7 +249,7 @@ test('Angular workspace lockfile is complete and CI installs with npm ci',()=>{
     assert.ok(lock.packages[mod]?.integrity || mod==='node_modules/typescript',mod+' integrity');
   }
   assert.match(workflow,/npm ci --prefix frontend-angular --no-audit --no-fund/);
-  assert.match(workflow,/cache-dependency-path: games\/lan_house_simulator\/frontend-angular\/package-lock.json/);
+  assert.match(workflow,/cache-dependency-path: frontend-angular\/package-lock.json/);
   assert.doesNotMatch(workflow,/npm install --prefix frontend-angular/);
   assert.doesNotMatch(workflow,/LHS_RESOLVED_LOCK/);
 });

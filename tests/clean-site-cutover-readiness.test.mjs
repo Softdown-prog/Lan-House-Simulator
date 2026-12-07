@@ -37,17 +37,17 @@ function fixture(run){
  for(const name of fileNames)save('out/site-clean-angular/assets/site/'+name,'stub');
  const metadata={};for(const path of [...SITE_ROUTES,'/404/'])
   metadata[path]={title:'Página',description:'Descrição'};
- save('games/lan_house_simulator/frontend-angular/src/site-rewrite/page-metadata.json',
+ save('frontend-angular/src/site-rewrite/page-metadata.json',
   JSON.stringify(metadata));
- save('games/lan_house_simulator/frontend-angular/src/site-rewrite/site-app.html',
+ save('frontend-angular/src/site-rewrite/site-app.html',
   '<p>Versão Angular em revisão</p><p>Esta política não substitui a publicada atualmente</p>');
- save('games/lan_house_simulator/frontend-angular/src/site-rewrite/donate.html',
+ save('frontend-angular/src/site-rewrite/donate.html',
   '<button disabled aria-disabled="true">Indisponível nesta prévia</button>'+
   "<section>@if(availability()==='sandbox-ready'){}</section>");
- save('games/lan_house_simulator/scripts/build_clean_angular_site.mjs',
+ save('scripts/build_clean_angular_site.mjs',
   "const assets='src/site-rewrite/public/assets';");
- save('games/lan_house_simulator/website/build.mjs',"const output='out/site';");
- save('.github/workflows/lhs-pages-sync.yml',
+ save('website/build.mjs',"const output='out/site';");
+ save('.github/workflows/lhs-ci.yml',
   'steps:\n  run: |\n    npm run build:site\n    npm run check:site\n');
  try{return run({root,site,save});}
  finally{rmSync(root,{recursive:true,force:true});}
@@ -91,7 +91,7 @@ test('unhashed, missing or tampered Angular assets are detected',()=>{
 
 test('a new production Angular rollout is distinguished from legacy site without claiming ready',()=>{
  fixture(({root,site,save})=>{
-  save('.github/workflows/lhs-pages-sync.yml',
+  save('.github/workflows/lhs-ci.yml',
    'steps:\n  run: |\n    npm run build:site:clean\n    npm run check:site:clean\n');
   const report=auditCleanAngularCutover({repoRoot:root,siteRoot:site});
   assert.equal(report.deployedBy,'angular-out/site-clean-angular');
@@ -103,7 +103,7 @@ test('a new production Angular rollout is distinguished from legacy site without
 
 test('removing mandatory evidence or enabling the production checkout fails closed',()=>{
  fixture(({root,site,save})=>{
-  save('games/lan_house_simulator/frontend-angular/src/site-rewrite/donate.html',
+  save('frontend-angular/src/site-rewrite/donate.html',
    '<button>Pay now</button>');
   save('out/site-clean-angular/privacidade/index.html','<h1>broken</h1>');
   const report=auditCleanAngularCutover({repoRoot:root,siteRoot:site});
@@ -114,7 +114,7 @@ test('removing mandatory evidence or enabling the production checkout fails clos
 });
 test('canonical Angular configuration is identified without claiming a live deployment',()=>{
  fixture(({root,site,save})=>{
-  save('games/lan_house_simulator/package.json',JSON.stringify({scripts:{
+  save('package.json',JSON.stringify({scripts:{
    'build:site':'node scripts/build_canonical_angular_site.mjs',
    'check:site':'node scripts/check_canonical_angular_site.mjs'
   }}));

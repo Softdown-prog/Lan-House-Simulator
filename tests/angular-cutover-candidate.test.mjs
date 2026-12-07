@@ -29,7 +29,7 @@ test('The game build rejects missing hosts and duplicate IDs',()=>{
   'id="angular-shop-catalog"','id="game"')), /No duplicate static DOM IDs/);
 });
 test('CI must reject malformed browser scripts before installing browsers',()=>{
- const workflow=readFileSync(new URL('../../../.github/workflows/lhs-angular-ui-preview.yml',import.meta.url),'utf8');
+ const workflow=readFileSync(new URL('../.github/workflows/lhs-angular-ui-preview.yml',import.meta.url),'utf8');
  for(const script of ['game_document.mjs','build_cutover_candidate.mjs',
    'verify_catalog_preview.mjs','verify_integrated_game.mjs',
    'integrated-qa/privacy.mjs','integrated-qa/consoleReleaseGates.mjs',
@@ -70,7 +70,7 @@ test('both site builds use the same standalone Angular game',()=>{
   'node scripts/build_angular_site_candidate.mjs');
 });
 test('the complete Angular site is exercised through the real CSP-protected iframe',()=>{
- const workflow=readFileSync(new URL('../../../.github/workflows/lhs-angular-ui-preview.yml',import.meta.url),'utf8');
+ const workflow=readFileSync(new URL('../.github/workflows/lhs-angular-ui-preview.yml',import.meta.url),'utf8');
  const browser=readFileSync(new URL('../frontend-angular/scripts/verify_full_site.mjs',import.meta.url),'utf8');
  const builder=readFileSync(new URL('../website/build.mjs',import.meta.url),'utf8');
  assert.match(workflow,/node --check frontend-angular\/scripts\/verify_full_site\.mjs/);
@@ -93,7 +93,7 @@ test('published site preview checks the Angular cards and versioned Canvas rende
  assert.match(full,/LHS_CHECK_DEFAULT_SITE/);
 });
 test('the standard site build and CSP browser smoke are mandatory on the migration branch',()=>{
- const workflow=readFileSync(new URL('../../../.github/workflows/lhs-angular-ui-preview.yml',import.meta.url),'utf8');
+ const workflow=readFileSync(new URL('../.github/workflows/lhs-angular-ui-preview.yml',import.meta.url),'utf8');
  assert.match(workflow,/Validate default Angular site build and real public output/);
  assert.match(workflow,/npm run build:site/);
  assert.match(workflow,/npm run check:site/);
@@ -123,7 +123,7 @@ test('Angular passes the same 12-hex cache revision to native Canvas imports',()
  assert.match(legacy,/dataset\.gameReady==="true"/);
 });
 test('CI browser checks boot the actual static candidate on desktop and mobile',()=>{
- const workflow=readFileSync(new URL('../../../.github/workflows/lhs-angular-ui-preview.yml',import.meta.url),'utf8');
+ const workflow=readFileSync(new URL('../.github/workflows/lhs-angular-ui-preview.yml',import.meta.url),'utf8');
  const smoke=readFileSync(new URL('../frontend-angular/scripts/verify_static_candidate.mjs',import.meta.url),'utf8');
  assert.match(workflow,/node --check frontend-angular\/scripts\/verify_static_candidate\.mjs/);
  assert.match(workflow,/node frontend-angular\/scripts\/verify_static_candidate\.mjs/);
@@ -144,14 +144,14 @@ test('the TypeScript engine stays separate from the Angular UI build',()=>{
 });
 
 test('Cloudflare publication blocks on real Angular browser behavior',()=>{
- const workflow=readFileSync(new URL('../../../.github/workflows/lhs-pages-sync.yml',import.meta.url),'utf8');
+ const workflow=readFileSync(new URL('../.github/workflows/lhs-ci.yml',import.meta.url),'utf8');
  const browser=readFileSync(new URL('../frontend-angular/scripts/verify_full_site.mjs',import.meta.url),'utf8');
  assert.match(workflow,/LHS_CHECK_DEFAULT_SITE=1 node frontend-angular\/scripts\/verify_full_site\.mjs/);
- const preflight=workflow.indexOf('Conferir abertura real antes de publicar');
+ const preflight=workflow.indexOf('Validate standalone Angular game and the packaged site');
  const guard=workflow.indexOf('LHS_CHECK_DEFAULT_SITE=1 node frontend-angular/scripts/verify_full_site.mjs');
- const publish=workflow.indexOf('Sincronizar somente o LHS e publicar');
+ const publish=workflow.indexOf('name: Upload standalone game website');
  assert.ok(preflight>=0&&guard>preflight&&publish>guard,
-  'Angular browser QA must finish before the Pages mirror is updated');
+  'Angular browser QA must finish before saving the validated Pages artifact');
  assert.match(browser,/\[1280,414,360\]/);
  for(const check of ['page.on(\'response\'','page.on(\'requestfailed\'',
   'angular-pc-health','page.on(\'pageerror\'',
@@ -269,7 +269,7 @@ test('institutional header/footer are complete Angular components with live-brow
 test('reload is a release gate: deep links, cached assets and game restart in Chromium',()=>{
  const build=readFileSync(new URL('../website/build.mjs',import.meta.url),'utf8');
  const qa=readFileSync(new URL('../frontend-angular/scripts/verify_full_site.mjs',import.meta.url),'utf8');
- const workflow=readFileSync(new URL('../../../.github/workflows/lhs-pages-sync.yml',import.meta.url),'utf8');
+ const workflow=readFileSync(new URL('../.github/workflows/lhs-ci.yml',import.meta.url),'utf8');
  assert.match(build,/\/assets\/\*\\n  Cache-Control: no-cache, must-revalidate/);
  assert.match(build,/\/game\/js\/\*\\n  Cache-Control: no-cache, must-revalidate/);
  assert.match(build,/\/game\/__angular\/\*\\n  Cache-Control: no-cache, must-revalidate/);
