@@ -12,6 +12,20 @@ jobs:
   backend:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: lhs_test
+          POSTGRES_PASSWORD: lhs_test
+          POSTGRES_DB: lhs_test
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U lhs_test -d lhs_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,6 +37,8 @@ jobs:
       - run: npm ci
         working-directory: backend
       - run: node --test backend/tests/*.test.mjs
+        env:
+          LHS_TEST_DATABASE_URL: postgresql://lhs_test:lhs_test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/lhs_test
       - run: npm audit --omit=dev
         working-directory: backend
       - name: Parse deployment wrapper without running cloud commands
@@ -34,6 +50,8 @@ jobs:
           if ($parseErrors.Count) { throw ($parseErrors | Out-String) }
       - name: Build API-only container
         run: docker build -f backend/Dockerfile -t lhs-backend:test .
+      - name: Build PostgreSQL API target
+        run: docker build -f backend/Dockerfile --target backend-postgres -t lhs-backend-postgres:test .
       - name: Smoke-test container without cloud credentials
         shell: bash
         run: |
