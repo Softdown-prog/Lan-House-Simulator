@@ -6,6 +6,7 @@ import {navigableRoute,canTraverseLocalStep} from "./navigation.js";
 import {roomBounds} from "./room.js";
 import {crowdRoute,crowdSideStep} from "./crowdNavigation.js";
 import {customerConsoleSeat} from "./consoleLayout.js";
+import {isRouteShorterByHalf} from "./geoRouteCost.js";
 
 export function canCustomerOccupy(s:GameState,c:Customer,at:Point):boolean {
   return s.customers.every(other=>{
@@ -79,8 +80,7 @@ export function moveRoute(s:GameState,c: Customer): boolean {
      s.totalMinutes>=(c.nextCrowdRetryMinute??0)){
     c.nextCrowdRetryMinute=s.totalMinutes+4;
     const destination=c.route!.at(-1)!,path=crowdRoute(s,c,destination)??crowdRoute(s,c,destination,.25);
-    const length=(points:Point[])=>points.reduce((sum,p,i)=>sum+Math.hypot(p.x-(i?points[i-1]!.x:c.x),p.y-(i?points[i-1]!.y:c.y)),0);
-    if(path?.length&&length(path)+.5<length([c.target,...c.route!])){
+    if(path?.length&&isRouteShorterByHalf(c,path,[c.target,...c.route!])){
       c.target=path[0]!;c.route=path.slice(1);
     }
   }
