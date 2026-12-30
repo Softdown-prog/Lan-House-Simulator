@@ -1,6 +1,6 @@
 import type {Point} from "./types.js";
-import {parse,add,mul,sub,type Rational} from "../vendor/geo-notebook/rational.js";
-import {compareRadicalSums} from "../vendor/geo-notebook/radicals.js";
+import {parse,add,mul,sub,type Rational} from "./vendor/geo-notebook/rational.js";
+import {compareRadicalSums} from "./vendor/geo-notebook/radicals.js";
 
 /** Representa o decimal canônico de Number exatamente no Geo Notebook. */
 function decimal(value:number):Rational {
