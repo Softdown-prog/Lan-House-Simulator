@@ -17,3 +17,6 @@ Não há alteração da semântica de fila, reserva, escolha do PC, preço, caix
 - Testes executados em cópia temporária do runtime TypeScript com type-stripping do Node e os ajustes de reexportação somente de tipos exigidos por esse mecanismo (não são mudanças publicadas). O checkout disponível é parcial; não houve compilação Angular/TypeScript via tsc, suíte integral, build do site, teste de FPS nem validação por navegador/CI. Não existe ganho global de desempenho demonstrado. O próximo passo é executar os builds e testes completos antes de qualquer merge ou implantação.
 
 O ramo principal, o site, a VPS e partidas existentes ficam intactos.
+
+## Ajuste de fronteira e empacotamento
+O subset passou para `src/sim/vendor/geo-notebook/`, mantendo cada arquivo upstream byte a byte e a respectiva licença. A simulação continua importando somente módulos internos a `src/sim/` (contrato de `simulation-foundation-boundary.test.mjs`). A imagem API já copia recursivamente `dist/js/sim/`; o novo caminho mantém o núcleo compilado no mesmo pacote, sem ampliar a superfície da imagem ou alterar seus testes de HTTP. O erro anterior de inicialização do contêiner é consistente com a ausência da dependência em `dist/js/vendor/`; o log do processo original não foi preservado pelo `docker run --rm`. Nenhuma regra de jogo foi alterada neste ajuste.
